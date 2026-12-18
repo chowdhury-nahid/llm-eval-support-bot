@@ -101,7 +101,7 @@ def build_items(report: list[dict], seed: int = 7) -> tuple[list[dict], dict]:
     for i, (case_id, qi, question, answer, origin) in enumerate(raw, 1):
         item_id = f"G{i:02d}"
         rows.append({"item_id": item_id, "question": question,
-                     "context": "\n---\n".join(context_for(question, passages)), "answer": answer, "label": ""})
+                     "context": "\n---\n".join(context_for(question, passages)), "answer": answer, "label": "", "note": ""})
         key[item_id] = {"case": case_id, "question_index": qi, "origin": origin}
     return rows, key
 
@@ -131,7 +131,7 @@ def read_sheet(path: Path) -> list[dict]:
 def write_sheet(path: Path, rows: list[dict]) -> None:
     path.parent.mkdir(exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=["item_id", "question", "context", "answer", "label"])
+        w = csv.DictWriter(fh, fieldnames=["item_id", "question", "context", "answer", "label", "note"], extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
 
