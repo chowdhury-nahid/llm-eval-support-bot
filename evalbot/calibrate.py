@@ -148,7 +148,8 @@ def run_judge(rows: list[dict], provider, repeat: int) -> dict:
 
     from .judge import ProviderJudge
 
-    metric = FaithfulnessMetric(model=ProviderJudge(provider), threshold=THRESHOLD, async_mode=False)
+    metric = FaithfulnessMetric(model=ProviderJudge(provider), threshold=THRESHOLD, async_mode=False,
+                                include_reason=False)  # the reason costs one more call per item
     out = {}
     for row in rows:
         scores, errors = [], []

@@ -1,5 +1,11 @@
 name: judge calibration
 on:
+  # Runs when the labelling sheet or the calibration code changes, and on demand from the Actions tab.
+  push:
+    paths:
+      - calibration/golden.csv
+      - evalbot/calibrate.py
+      - .github/workflows/calibration.yml
   workflow_dispatch:
     inputs:
       provider:
@@ -28,7 +34,7 @@ jobs:
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python -m evalbot.calibrate judge --provider "${{ inputs.provider }}" --repeat "${{ inputs.repeat }}"
+        run: python -m evalbot.calibrate judge --provider "${{ inputs.provider || 'groq' }}" --repeat "${{ inputs.repeat || '3' }}"
       - name: Report, if every item is labelled
         run: python -m evalbot.calibrate report >> "$GITHUB_STEP_SUMMARY" || echo "Labels missing, report skipped" >> "$GITHUB_STEP_SUMMARY"
       - name: Save the judge results in the repository
@@ -37,6 +43,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add calibration/
-          git commit -m "Add judge calibration results (${{ inputs.provider }})" || exit 0
+          git commit -m "Add judge calibration results (${{ inputs.provider || 'groq' }})" || exit 0
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
