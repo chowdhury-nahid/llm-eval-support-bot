@@ -92,11 +92,11 @@ def test_report_refuses_missing_labels():
 
 def test_report_with_judge_lists_disagreements():
     rows, key = _labelled()
-    items = {r["item_id"]: {"scores": [1.0, 1.0, 0.9], "errors": []} for r in rows}  # a judge that passes all
+    items = {r["item_id"]: {"scores": [1.0, 1.0, 0.9], "errors": [], "models": ["m"] * 3} for r in rows}  # a judge that passes all
     judge = {"provider": "fake", "model": "m", "repeat": 3, "items": items}
     text = calibrate.render_report(rows, key, judge)
-    assert "Cohen's kappa" in text and "Model judge (fake, m)" in text
-    assert "Where the judge and the human disagree" in text
+    assert "Cohen's kappa" in text and "Model judge, default (fake: m)" in text
+    assert "Where the human and the model judge, default (fake: m) disagree" in text
     assert "same in every run for" in text
 
 

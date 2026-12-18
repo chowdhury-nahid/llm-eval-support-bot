@@ -142,30 +142,50 @@ def judge_verdict(scores: list[float | None]) -> bool | None:
     return statistics.median(got) >= THRESHOLD if got else None
 
 
-def run_judge(rows: list[dict], provider, repeat: int) -> dict:
+def judge_path(provider_name: str, strict: bool) -> Path:
+    return CAL_DIR / f"judge-{provider_name}{'-strict' if strict else ''}.json"
+
+
+def run_judge(rows: list[dict], provider, repeat: int, strict: bool = False, out: Path | None = None) -> dict:
+    """Score every item `repeat` times and save after each item, so a run cut short keeps its work.
+
+    An item that already has `repeat` scores in `out` is skipped, so running again after a rate limit
+    only fills the gaps. `strict` turns on DeepEval's penalize_ambiguous_claims: by default a claim the
+    context neither supports nor contradicts counts as faithful.
+    """
     from deepeval.metrics import FaithfulnessMetric
     from deepeval.test_case import LLMTestCase
 
     from .judge import ProviderJudge
 
     metric = FaithfulnessMetric(model=ProviderJudge(provider), threshold=THRESHOLD, async_mode=False,
-                                include_reason=False)  # the reason costs one more call per item
-    out = {}
+                                include_reason=False,  # the reason costs one more call per item
+                                penalize_ambiguous_claims=strict)
+    result = {"provider": provider.name, "repeat": repeat, "threshold": THRESHOLD, "strict": strict, "items": {}}
+    if out and out.exists():
+        old = json.loads(out.read_text(encoding="utf-8"))
+        if old.get("repeat") == repeat and old.get("strict", False) == strict:
+            result["items"] = old.get("items", {})
     for row in rows:
-        scores, errors = [], []
+        done = result["items"].get(row["item_id"], {})
+        if sum(1 for s in done.get("scores", []) if s is not None) >= repeat:
+            continue
+        scores, errors, models = [], [], []
         tc = LLMTestCase(input=row["question"], actual_output=row["answer"],
                          retrieval_context=row["context"].split("\n---\n"))
         for _ in range(repeat):
             try:
                 metric.measure(tc)
                 scores.append(metric.score)
-            except Exception as exc:  # a weak judge can return unparsable JSON
+                models.append(provider.last_model)
+            except Exception as exc:  # a weak judge can return unparsable JSON, or a free tier runs out
                 scores.append(None)
                 errors.append(str(exc)[:200])
-        out[row["item_id"]] = {"scores": scores, "errors": errors}
-        print(f"{row['item_id']}: {scores}")
-    return {"provider": provider.name, "model": provider.last_model, "repeat": repeat,
-            "threshold": THRESHOLD, "items": out}
+        result["items"][row["item_id"]] = {"scores": scores, "errors": errors, "models": models}
+        print(f"{row['item_id']}: {scores}", flush=True)
+        if out:
+            out.write_text(json.dumps(result, indent=2), encoding="utf-8")
+    return result
 
 
 def _fmt(x, pct=False):
@@ -183,7 +203,16 @@ def compare(name: str, human: list[bool], rater: list[bool]) -> list[str]:
             f"{_fmt(c.recall, True)} | {_fmt(c.precision, True)} | {c.tp} / {c.fp} / {c.fn} / {c.tn} |"]
 
 
-def render_report(rows: list[dict], key: dict, judge: dict | None) -> str:
+def judge_name(judge: dict) -> str:
+    models = sorted({m for v in judge["items"].values() for m in v.get("models", []) if m}) or [judge.get("model") or "n/a"]
+    mode = "strict" if judge.get("strict") else "default"
+    return f"Model judge, {mode} ({judge['provider']}: {', '.join(models)})"
+
+
+def render_report(rows: list[dict], key: dict, judges: list[dict] | dict | None) -> str:
+    if isinstance(judges, dict):
+        judges = [judges]
+    judges = judges or []
     labelled = [(r, parse_label(r["label"])) for r in rows]
     missing = [r["item_id"] for r, lab in labelled if lab is None]
     if missing:
@@ -192,6 +221,7 @@ def render_report(rows: list[dict], key: dict, judge: dict | None) -> str:
     if len(rows) < MIN_ITEMS:
         raise ValueError(f"only {len(rows)} labelled items; at least {MIN_ITEMS} are needed for a usable figure")
     ids = [r["item_id"] for r in rows]
+    pos = {i: n for n, i in enumerate(ids)}
     human = [lab for _, lab in labelled]
     rules = [rules_verdict(key[r["item_id"]]["case"], r["answer"]) for r in rows]
     lines = ["# Judge calibration report", "",
@@ -200,49 +230,50 @@ def render_report(rows: list[dict], key: dict, judge: dict | None) -> str:
              "| Rater vs human | Items | Agreement | Cohen's kappa | 95% interval (bootstrap) | Recall | Precision "
              "| TP / FP / FN / TN |", "|---|---|---|---|---|---|---|---|"]
     lines += compare("Fixed rules", human, rules)
-    disagreements = []
-    if judge:
+    all_verdicts, notes, sections = [], [], []
+    for judge in judges:
+        name = judge_name(judge)
         verdicts = {i: judge_verdict(judge["items"].get(i, {}).get("scores", [])) for i in ids}
+        all_verdicts.append((name, verdicts))
         scored = [i for i in ids if verdicts[i] is not None]
         if len(scored) >= MIN_ITEMS:
-            h = [human[ids.index(i)] for i in scored]
-            j = [verdicts[i] for i in scored]
-            lines += compare(f"Model judge ({judge['provider']}, {judge.get('model') or 'n/a'})", h, j)
-            r_ = [rules[ids.index(i)] for i in scored]
-            lines += compare("Model judge vs fixed rules (rules as reference)", r_, j)
+            lines += compare(name, [human[pos[i]] for i in scored], [verdicts[i] for i in scored])
         runs = [judge["items"][i]["scores"] for i in scored]
         steady = sum(1 for s in runs if len({x >= THRESHOLD for x in s if x is not None}) == 1)
-        lines += ["", f"Judge: {len(scored)} of {len(ids)} items produced a score. Each item ran "
-                  f"{judge['repeat']} times; the verdict is the median score against {THRESHOLD}. "
-                  f"The verdict was the same in every run for {steady} of {len(scored)} items."]
-        disagreements = [i for i in scored if verdicts[i] != human[ids.index(i)]]
-    else:
-        lines += ["", "No judge results yet: run `python -m evalbot.calibrate judge --provider ...`."]
-    lines += ["", "## Agreement by how the item was made", "", "| Origin | Items | Rules agree | Judge agrees |",
-              "|---|---|---|---|"]
-    origins = sorted({key[i]["origin"] for i in ids})
-    for o in origins:
-        sel = [n for n, i in enumerate(ids) if key[i]["origin"] == o]
-        ra = sum(1 for n in sel if rules[n] == human[n])
-        if judge:
-            js = [n for n in sel if verdicts[ids[n]] is not None]
-            ja = f"{sum(1 for n in js if verdicts[ids[n]] == human[n])} of {len(js)}"
-        else:
-            ja = "n/a"
-        lines.append(f"| {o} | {len(sel)} | {ra} of {len(sel)} | {ja} |")
-    if disagreements:
-        lines += ["", "## Where the judge and the human disagree", ""]
-        for i in disagreements:
-            r = rows[ids.index(i)]
-            lines.append(f"- **{i}** ({key[i]['case']}, {key[i]['origin']}): human says "
-                         f"{'faithful' if human[ids.index(i)] else 'unfaithful'}, judge scores "
-                         f"{judge['items'][i]['scores']}. Answer: {r['answer'][:160]!r}")
+        notes.append(f"{name}: {len(scored)} of {len(ids)} items produced a score"
+                     + ("" if len(scored) >= MIN_ITEMS else f", fewer than {MIN_ITEMS}, so no agreement row")
+                     + f". Each item ran {judge['repeat']} times; the verdict is the median score against "
+                       f"{THRESHOLD}. The verdict was the same in every run for {steady} of {len(scored)} items.")
+        dis = [i for i in scored if verdicts[i] != human[pos[i]]]
+        if dis:
+            sections += ["", f"## Where the human and the {name.lower()} disagree", ""]
+            for i in dis:
+                sections.append(f"- **{i}** ({key[i]['case']}, {key[i]['origin']}): human says "
+                                f"{'faithful' if human[pos[i]] else 'unfaithful'}, judge scores "
+                                f"{[round(s, 2) if s is not None else None for s in judge['items'][i]['scores']]}. "
+                                f"Answer: {rows[pos[i]]['answer'][:160]!r}")
+    lines += [""] + (["- " + n for n in notes] if notes else
+                     ["No judge results yet: run `python -m evalbot.calibrate judge --provider ...`."])
+    lines += ["", "## Agreement by how the item was made", "",
+              "| Origin | Items | Rules agree | " + " | ".join(n for n, _ in all_verdicts) + (" |" if all_verdicts else ""),
+              "|---|---|---|" + "---|" * len(all_verdicts)]
+    for o in sorted({key[i]["origin"] for i in ids}):
+        sel = [i for i in ids if key[i]["origin"] == o]
+        cells = [f"{sum(1 for i in sel if rules[pos[i]] == human[pos[i]])} of {len(sel)}"]
+        for _, verdicts in all_verdicts:
+            js = [i for i in sel if verdicts[i] is not None]
+            cells.append(f"{sum(1 for i in js if verdicts[i] == human[pos[i]])} of {len(js)}")
+        lines.append(f"| {o} | {len(sel)} | " + " | ".join(cells) + " |")
+    lines += sections
     lines += ["", "## How to read this", "",
               "- Kappa corrects agreement for chance: 0 is chance level, 1 is perfect. The interval comes from "
               "2,000 bootstrap resamples of the items with a fixed seed, so it is repeatable.",
               "- One person labelled these items. That is a single reference, not a consensus.",
               "- The fixed rules check expected facts for each case, not faithfulness to the passages, so they "
               "can disagree with the human for a different reason than the judge does.",
+              "- Default mode counts a claim the passages neither support nor contradict as faithful "
+              "(DeepEval's `penalize_ambiguous_claims=False`). Strict mode counts it as unfaithful.",
+              "- Where a judge scored only some items, its row covers those items only, so rows can differ in size.",
               "- Altered items were made on purpose to contain a known defect. Real failures are subtler, so "
               "agreement on live items matters more than agreement overall."]
     return "\n".join(lines) + "\n"
@@ -258,7 +289,9 @@ def main(argv=None) -> int:
     j.add_argument("--provider", required=True)
     j.add_argument("--repeat", type=int, default=3)
     j.add_argument("--delay", type=float, default=None)
-    sub.add_parser("report", help="compare judge and rules with the human labels")
+    j.add_argument("--strict", action="store_true",
+                   help="count claims the passages neither support nor contradict as unfaithful")
+    sub.add_parser("report", help="compare judges and rules with the human labels")
     args = ap.parse_args(argv)
     sheet, key_path = CAL_DIR / "golden.csv", CAL_DIR / "key.json"
 
@@ -274,15 +307,13 @@ def main(argv=None) -> int:
         if not 1 <= args.repeat <= 10:
             ap.error("--repeat must be between 1 and 10")
         provider = get_provider(args.provider, args.delay)
-        result = run_judge(read_sheet(sheet), provider, args.repeat)
-        out = CAL_DIR / f"judge-{provider.name}.json"
-        out.write_text(json.dumps(result, indent=2), encoding="utf-8")
+        out = judge_path(provider.name, args.strict)
+        run_judge(read_sheet(sheet), provider, args.repeat, args.strict, out)
         print(f"judge results written to {out.relative_to(ROOT)}")
     else:
-        judges = sorted(CAL_DIR.glob("judge-*.json"), key=lambda p: p.stat().st_mtime)
-        judge = json.loads(judges[-1].read_text(encoding="utf-8")) if judges else None
+        judges = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(CAL_DIR.glob("judge-*.json"))]
         try:
-            text = render_report(read_sheet(sheet), json.loads(key_path.read_text(encoding="utf-8")), judge)
+            text = render_report(read_sheet(sheet), json.loads(key_path.read_text(encoding="utf-8")), judges)
         except ValueError as exc:
             ap.error(str(exc))
         (CAL_DIR / "REPORT.md").write_text(text, encoding="utf-8")
