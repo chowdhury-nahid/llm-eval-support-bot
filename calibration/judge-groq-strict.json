@@ -1,0 +1,431 @@
+{
+  "provider": "groq",
+  "repeat": 1,
+  "threshold": 0.7,
+  "strict": true,
+  "items": {
+    "G01": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "Evaluation LLM outputted an invalid JSON. Please use a better evaluation model."
+      ],
+      "models": []
+    },
+    "G02": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G03": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G04": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G05": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G06": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G07": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G08": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G09": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G10": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G11": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G12": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G13": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G14": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G15": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G16": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G17": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G18": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G19": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G20": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G21": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G22": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G23": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G24": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G25": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G26": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G27": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G28": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G29": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G30": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G31": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G32": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G33": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G34": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G35": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G36": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G37": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G38": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G39": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G40": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G41": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G42": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G43": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G44": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G45": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G46": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G47": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    }
+  }
+}
