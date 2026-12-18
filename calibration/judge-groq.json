@@ -1,19 +1,20 @@
 {
   "provider": "groq",
-  "model": "openai/gpt-oss-120b",
   "repeat": 3,
   "threshold": 0.7,
+  "strict": false,
   "items": {
     "G01": {
       "scores": [
-        null,
         1.0,
+        null,
         null
       ],
       "errors": [
-        "Evaluation LLM outputted an invalid JSON. Please use a better evaluation model.",
+        "openai/gpt-oss-20b: rate limited or unavailable after retries",
         "Evaluation LLM outputted an invalid JSON. Please use a better evaluation model."
-      ]
+      ],
+      "models": []
     },
     "G02": {
       "scores": [
@@ -102,10 +103,10 @@
         null
       ],
       "errors": [
-        "Evaluation LLM outputted an invalid JSON. Please use a better evaluation model.",
-        "Evaluation LLM outputted an invalid JSON. Please use a better evaluation model.",
-        "Evaluation LLM outputted an invalid JSON. Please use a better evaluation model."
-      ]
+        "openai/gpt-oss-20b: rate limited or unavailable after retries",
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
     },
     "G13": {
       "scores": [

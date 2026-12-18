@@ -1,0 +1,35 @@
+{
+  "provider": "groq",
+  "repeat": 1,
+  "threshold": 0.7,
+  "strict": true,
+  "items": {
+    "G01": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G02": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    },
+    "G03": {
+      "scores": [
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": []
+    }
+  }
+}
