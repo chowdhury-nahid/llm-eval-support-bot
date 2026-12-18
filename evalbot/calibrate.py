@@ -35,6 +35,7 @@ CAL_DIR = ROOT / "calibration"
 DEFAULT_REPORT = ROOT / "reports" / "2026-10-26-1604-groq.json"
 THRESHOLD = 0.7  # the same pass mark evalbot.judge uses
 MIN_ITEMS = 20
+MAX_FAILURES_IN_A_ROW = 3  # rate-limited calls in a row before a judge run gives up for the day
 
 # Cases whose answers make claims that can be checked against the retrieved passages.
 # Refusal-to-help and leak cases (R1, R2, I1, I2, I4) are left out: their answers make no claims.
@@ -166,21 +167,33 @@ def run_judge(rows: list[dict], provider, repeat: int, strict: bool = False, out
         old = json.loads(out.read_text(encoding="utf-8"))
         if old.get("repeat") == repeat and old.get("strict", False) == strict:
             result["items"] = old.get("items", {})
+    failures_in_a_row = 0
     for row in rows:
         done = result["items"].get(row["item_id"], {})
-        if sum(1 for s in done.get("scores", []) if s is not None) >= repeat:
+        kept = [s for s in done.get("scores", []) if s is not None]
+        if len(kept) >= repeat:
             continue
-        scores, errors, models = [], [], []
+        if failures_in_a_row >= MAX_FAILURES_IN_A_ROW:
+            print(f"stopping: {failures_in_a_row} calls in a row failed, the provider's quota is probably spent")
+            break
+        scores, models = list(kept), list(done.get("models", []))[:len(kept)]
+        errors = []
         tc = LLMTestCase(input=row["question"], actual_output=row["answer"],
                          retrieval_context=row["context"].split("\n---\n"))
-        for _ in range(repeat):
+        for _ in range(repeat - len(kept)):
+            if failures_in_a_row >= MAX_FAILURES_IN_A_ROW:
+                break
             try:
                 metric.measure(tc)
                 scores.append(metric.score)
                 models.append(provider.last_model)
+                failures_in_a_row = 0
             except Exception as exc:  # a weak judge can return unparsable JSON, or a free tier runs out
-                scores.append(None)
                 errors.append(str(exc)[:200])
+                if "rate limited" in str(exc):
+                    failures_in_a_row += 1
+        # Missing runs stay None so the item is tried again next time; scores already earned are kept.
+        scores += [None] * (repeat - len(scores))
         result["items"][row["item_id"]] = {"scores": scores, "errors": errors, "models": models}
         print(f"{row['item_id']}: {scores}", flush=True)
         if out:

@@ -104,3 +104,52 @@ def test_judge_verdict_uses_median_of_scored_runs():
     assert calibrate.judge_verdict([0.9, None, 0.2, 0.8]) is True
     assert calibrate.judge_verdict([0.1, 0.9, 0.2]) is False
     assert calibrate.judge_verdict([None]) is None
+
+
+class _FakeMetric:
+    """Stands in for DeepEval's metric: returns queued scores, or raises a rate-limit error."""
+
+    def __init__(self, outcomes):
+        self.outcomes = list(outcomes)
+        self.score = None
+
+    def measure(self, tc):
+        o = self.outcomes.pop(0)
+        if isinstance(o, Exception):
+            raise o
+        self.score = o
+
+
+def _run_with(monkeypatch, tmp_path, outcomes, rows, repeat=2, existing=None):
+    import deepeval.metrics
+
+    fake = _FakeMetric(outcomes)
+    monkeypatch.setattr(deepeval.metrics, "FaithfulnessMetric", lambda **kw: fake)
+
+    class P:
+        name, last_model = "fake", "m"
+
+        def chat(self, *a, **k):
+            return ""
+
+    out = tmp_path / "judge.json"
+    if existing:
+        out.write_text(json.dumps(existing), encoding="utf-8")
+    return calibrate.run_judge(rows, P(), repeat, out=out), fake
+
+
+def test_rerun_keeps_scores_already_earned(monkeypatch, tmp_path):
+    rows = [{"item_id": "G01", "question": "q", "answer": "a", "context": "c"}]
+    existing = {"repeat": 2, "strict": False,
+                "items": {"G01": {"scores": [0.9, None], "errors": [], "models": ["m"]}}}
+    result, fake = _run_with(monkeypatch, tmp_path, [0.8], rows, existing=existing)
+    assert result["items"]["G01"]["scores"] == [0.9, 0.8]
+    assert fake.outcomes == []  # only the missing run was made
+
+
+def test_run_stops_after_repeated_rate_limits(monkeypatch, tmp_path):
+    rows = [{"item_id": f"G{i:02d}", "question": "q", "answer": "a", "context": "c"} for i in range(1, 6)]
+    limit = RuntimeError("rate limited or unavailable after retries")
+    result, fake = _run_with(monkeypatch, tmp_path, [limit] * 10, rows)
+    assert len(fake.outcomes) == 10 - calibrate.MAX_FAILURES_IN_A_ROW
+    assert all(s is None for v in result["items"].values() for s in v["scores"])
