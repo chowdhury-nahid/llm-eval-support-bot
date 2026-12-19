@@ -1,0 +1,63 @@
+name: judge calibration
+on:
+  # Runs when the labelling sheet or the calibration code changes, and on demand from the Actions tab.
+  push:
+    paths:
+      - calibration/golden.csv
+      - evalbot/calibrate.py
+      - .github/workflows/calibration.yml
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: Provider that acts as the judge
+        type: choice
+        options: [groq, mistral, gemini, anthropic]
+        default: groq
+      repeat:
+        description: Runs per item (1 to 10), to see whether the judge's verdict holds
+        default: "3"
+permissions:
+  contents: write
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Score the golden set with the model judge (default mode)
+        timeout-minutes: 150
+        continue-on-error: true
+        env:
+          DEEPEVAL_TELEMETRY_OPT_OUT: "YES"
+          EVAL_DELAY_SECONDS: "8"  # stay under the free tier's tokens per minute
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python -m evalbot.calibrate judge --provider "${{ inputs.provider || 'groq' }}" --repeat "${{ inputs.repeat || '3' }}"
+      - name: Score the golden set with the model judge (strict mode)
+        timeout-minutes: 150
+        continue-on-error: true
+        env:
+          DEEPEVAL_TELEMETRY_OPT_OUT: "YES"
+          EVAL_DELAY_SECONDS: "8"  # stay under the free tier's tokens per minute
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python -m evalbot.calibrate judge --strict --provider "${{ inputs.provider || 'groq' }}" --repeat 1
+      - name: Report, if every item is labelled
+        if: always()
+        run: python -m evalbot.calibrate report >> "$GITHUB_STEP_SUMMARY" || echo "Labels missing, report skipped" >> "$GITHUB_STEP_SUMMARY"
+      - name: Save the judge results in the repository
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add calibration/
+          git commit -m "Add judge calibration results (${{ inputs.provider || 'groq' }})" || exit 0
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

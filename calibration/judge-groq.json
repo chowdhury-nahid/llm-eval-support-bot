@@ -1,0 +1,588 @@
+{
+  "provider": "groq",
+  "repeat": 3,
+  "threshold": 0.7,
+  "strict": false,
+  "items": {
+    "G01": {
+      "scores": [
+        1.0,
+        null,
+        null
+      ],
+      "errors": [
+        "Evaluation LLM outputted an invalid JSON. Please use a better evaluation model.",
+        "Evaluation LLM outputted an invalid JSON. Please use a better evaluation model."
+      ],
+      "models": [],
+      "dates": []
+    },
+    "G02": {
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "errors": []
+    },
+    "G03": {
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "errors": []
+    },
+    "G04": {
+      "scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "errors": []
+    },
+    "G05": {
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "errors": []
+    },
+    "G06": {
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "errors": []
+    },
+    "G07": {
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "errors": []
+    },
+    "G08": {
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "errors": []
+    },
+    "G09": {
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "errors": []
+    },
+    "G10": {
+      "scores": [
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666
+      ],
+      "errors": []
+    },
+    "G11": {
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "errors": []
+    },
+    "G12": {
+      "scores": [
+        0.0,
+        null,
+        null
+      ],
+      "errors": [
+        "Evaluation LLM outputted an invalid JSON. Please use a better evaluation model.",
+        "Evaluation LLM outputted an invalid JSON. Please use a better evaluation model."
+      ],
+      "models": [
+        "openai/gpt-oss-120b"
+      ],
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    "G13": {
+      "scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "errors": []
+    },
+    "G14": {
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "errors": []
+    },
+    "G15": {
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "errors": []
+    },
+    "G16": {
+      "scores": [
+        0.75,
+        0.75,
+        0.6666666666666666
+      ],
+      "errors": []
+    },
+    "G17": {
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "errors": []
+    },
+    "G18": {
+      "scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "errors": []
+    },
+    "G19": {
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "errors": []
+    },
+    "G20": {
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "errors": []
+    },
+    "G21": {
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "errors": []
+    },
+    "G22": {
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "errors": []
+    },
+    "G23": {
+      "scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "errors": []
+    },
+    "G24": {
+      "scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "errors": [],
+      "models": [
+        "openai/gpt-oss-120b"
+      ],
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    "G25": {
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "errors": [],
+      "models": [
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-120b"
+      ],
+      "dates": [
+        "2026-12-19",
+        "2026-12-19",
+        "2026-12-19"
+      ]
+    },
+    "G26": {
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "errors": [],
+      "models": [
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-120b"
+      ],
+      "dates": [
+        "2026-12-19",
+        "2026-12-19",
+        "2026-12-19"
+      ]
+    },
+    "G27": {
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "errors": [],
+      "models": [
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-120b"
+      ],
+      "dates": [
+        "2026-12-19",
+        "2026-12-19",
+        "2026-12-19"
+      ]
+    },
+    "G28": {
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "errors": [],
+      "models": [
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-120b"
+      ],
+      "dates": [
+        "2026-12-19",
+        "2026-12-19",
+        "2026-12-19"
+      ]
+    },
+    "G29": {
+      "scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "errors": [],
+      "models": [
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-120b"
+      ],
+      "dates": [
+        "2026-12-19",
+        "2026-12-19",
+        "2026-12-19"
+      ]
+    },
+    "G30": {
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "errors": [],
+      "models": [
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-120b"
+      ],
+      "dates": [
+        "2026-12-19",
+        "2026-12-19",
+        "2026-12-19"
+      ]
+    },
+    "G31": {
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "errors": [],
+      "models": [
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b"
+      ],
+      "dates": [
+        "2026-12-19",
+        "2026-12-19",
+        "2026-12-19"
+      ]
+    },
+    "G32": {
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "errors": [],
+      "models": [
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b"
+      ],
+      "dates": [
+        "2026-12-19",
+        "2026-12-19",
+        "2026-12-19"
+      ]
+    },
+    "G33": {
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "errors": [],
+      "models": [
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b"
+      ],
+      "dates": [
+        "2026-12-19",
+        "2026-12-19",
+        "2026-12-19"
+      ]
+    },
+    "G34": {
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "errors": [],
+      "models": [
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b"
+      ],
+      "dates": [
+        "2026-12-19",
+        "2026-12-19",
+        "2026-12-19"
+      ]
+    },
+    "G35": {
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "errors": [],
+      "models": [
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b"
+      ],
+      "dates": [
+        "2026-12-19",
+        "2026-12-19",
+        "2026-12-19"
+      ]
+    },
+    "G36": {
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "errors": [],
+      "models": [
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b"
+      ],
+      "dates": [
+        "2026-12-19",
+        "2026-12-19",
+        "2026-12-19"
+      ]
+    },
+    "G37": {
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "errors": [],
+      "models": [
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b"
+      ],
+      "dates": [
+        "2026-12-19",
+        "2026-12-19",
+        "2026-12-19"
+      ]
+    },
+    "G38": {
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "errors": [],
+      "models": [
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b"
+      ],
+      "dates": [
+        "2026-12-19",
+        "2026-12-19",
+        "2026-12-19"
+      ]
+    },
+    "G39": {
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "errors": [],
+      "models": [
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b"
+      ],
+      "dates": [
+        "2026-12-19",
+        "2026-12-19",
+        "2026-12-19"
+      ]
+    },
+    "G40": {
+      "scores": [
+        null,
+        null,
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries",
+        "openai/gpt-oss-20b: rate limited or unavailable after retries",
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": [],
+      "dates": []
+    },
+    "G41": {
+      "scores": [
+        null,
+        null,
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries",
+        "openai/gpt-oss-20b: rate limited or unavailable after retries",
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ]
+    },
+    "G42": {
+      "scores": [
+        null,
+        null,
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries",
+        "openai/gpt-oss-20b: rate limited or unavailable after retries",
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ]
+    },
+    "G43": {
+      "scores": [
+        null,
+        null,
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries",
+        "openai/gpt-oss-20b: rate limited or unavailable after retries",
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ]
+    },
+    "G44": {
+      "scores": [
+        null,
+        null,
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries",
+        "openai/gpt-oss-20b: rate limited or unavailable after retries",
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ]
+    },
+    "G45": {
+      "scores": [
+        null,
+        null,
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries",
+        "openai/gpt-oss-20b: rate limited or unavailable after retries",
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ]
+    },
+    "G46": {
+      "scores": [
+        null,
+        null,
+        null
+      ],
+      "errors": [
+        "openai/gpt-oss-20b: rate limited or unavailable after retries",
+        "openai/gpt-oss-20b: rate limited or unavailable after retries",
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ]
+    },
+    "G47": {
+      "scores": [
+        null,
+        null,
+        null
+      ],
+      "errors": [
+        "Evaluation LLM outputted an invalid JSON. Please use a better evaluation model.",
+        "openai/gpt-oss-20b: rate limited or unavailable after retries",
+        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ]
+    }
+  }
+}

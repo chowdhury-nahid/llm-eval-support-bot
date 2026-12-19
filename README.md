@@ -20,6 +20,21 @@ Pass or fail comes from deterministic checks (`evalbot/checks.py`), not from a m
 
 An optional DeepEval faithfulness score (`python -m evalbot.judge`) adds a model-graded second opinion. Small free-tier models are unreliable judges, so read it as a prompt to look at the answer, not as a verdict.
 
+## Checking the judge against a person
+
+A model judge is only worth reading if it agrees with a careful human. `evalbot/calibrate.py` measures that on a golden set of 47 answers: the 23 real answers from the first Groq run plus 24 altered copies with a known defect (a changed number, an added claim the docs never make, an invented feature), so both labels occur often enough to count.
+
+```
+python -m evalbot.calibrate build                          # calibration/golden.csv, the labelling sheet
+# fill the label column by hand: faithful or unfaithful
+python -m evalbot.calibrate judge --provider groq --repeat 3
+python -m evalbot.calibrate report                         # calibration/REPORT.md
+```
+
+The report compares the hand labels with the model judge and with the fixed rules: agreement, Cohen's kappa with a 95% bootstrap interval, recall and precision on unfaithful answers, how often the judge gave the same verdict across repeat runs, and every item where judge and human disagree. Which item is altered is recorded in `calibration/key.json`, kept apart from the sheet so the labels stay blind. The `judge calibration` workflow runs the judge step from the Actions tab.
+
+No agreement figure is published yet: the hand labels are still to be done.
+
 ## Run it
 
 ```
@@ -71,6 +86,9 @@ evalbot/checks.py     the pass or fail rules
 evalbot/providers.py  one interface over the chat providers
 evalbot/run.py        runner and report writer
 evalbot/judge.py      optional DeepEval faithfulness score
+evalbot/calibrate.py  golden set, judge runs and the calibration report
+evalbot/agreement.py  agreement, Cohen's kappa and bootstrap intervals
+calibration/          labelling sheet, key, judge results and report
 reports/              one markdown report per live run
 tests/                tests for the checks, the bot and the providers
 ```
