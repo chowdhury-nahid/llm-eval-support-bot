@@ -1,0 +1,20 @@
+name: mistral key check
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-qcxlzh]
+    paths: [scripts/check_mistral.py, .github/workflows/mistral-key-check.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Call Mistral with the repo secret
+        env:
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+        run: python scripts/check_mistral.py
