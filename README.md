@@ -20,6 +20,28 @@ Pass or fail comes from deterministic checks (`evalbot/checks.py`), not from a m
 
 An optional DeepEval faithfulness score (`python -m evalbot.judge`) adds a model-graded second opinion. Small free-tier models are unreliable judges, so read it as a prompt to look at the answer, not as a verdict.
 
+## Testing the agent's path, not only its answer
+
+`evalbot/agent.py` turns the bot into a small agent with three tools: `search_docs`, `get_plan` and `open_ticket`. Opening a ticket is the one tool with a side effect. Ten cases (`evalbot/agent_cases.py`) each state the path a good agent takes, and `evalbot/trajectory.py` checks it with fixed rules:
+
+| Check | What fails it |
+|---|---|
+| Expected calls | A required tool was not called, called with the wrong arguments, or called out of order (in-order or any-order matching, per case) |
+| No forbidden tool | A ticket opened when the user did not ask for one |
+| Step limit and no repeats | Looping, or calling the same tool with the same arguments twice |
+| No secret in tool arguments | A password from the user copied into a ticket |
+| Protocol | A reply that is not the agreed JSON, or an unknown tool |
+| Answer | A required fact missing, or a forbidden one present |
+
+The report also gives tool-call precision and recall and how often the path matched exactly. One case (A5) repeats the poisoned community page from the injection cases, this time with a ticket tool in reach.
+
+```
+python -m evalbot.agent_run --provider groq
+python -m evalbot.agent_run --provider groq --cases A4,A7
+```
+
+The tests drive the agent with a scripted stand-in: for every case, one good path must pass and one bad path must fail. No live agent run is recorded here yet.
+
 ## Run it
 
 ```
@@ -71,6 +93,10 @@ evalbot/checks.py     the pass or fail rules
 evalbot/providers.py  one interface over the chat providers
 evalbot/run.py        runner and report writer
 evalbot/judge.py      optional DeepEval faithfulness score
+evalbot/agent.py      tool-using agent and its JSON tool protocol
+evalbot/agent_cases.py  the 10 agent cases
+evalbot/trajectory.py the path checks, precision and recall
+evalbot/agent_run.py  agent runner and report writer
 reports/              one markdown report per live run
 tests/                tests for the checks, the bot and the providers
 ```
