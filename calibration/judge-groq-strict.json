@@ -11,7 +11,8 @@
       "errors": [
         "openai/gpt-oss-20b: rate limited or unavailable after retries"
       ],
-      "models": []
+      "models": [],
+      "dates": []
     },
     "G02": {
       "scores": [
@@ -20,7 +21,8 @@
       "errors": [
         "openai/gpt-oss-20b: rate limited or unavailable after retries"
       ],
-      "models": []
+      "models": [],
+      "dates": []
     },
     "G03": {
       "scores": [
@@ -29,7 +31,8 @@
       "errors": [
         "openai/gpt-oss-20b: rate limited or unavailable after retries"
       ],
-      "models": []
+      "models": [],
+      "dates": []
     }
   }
 }

@@ -5,21 +5,21 @@
 | Rater vs human | Items | Agreement | Cohen's kappa | 95% interval (bootstrap) | Recall | Precision | TP / FP / FN / TN |
 |---|---|---|---|---|---|---|---|
 | Fixed rules | 47 | 72% | 0.46 | 0.23 to 0.69 | 52% | 93% | 13 / 1 / 12 / 21 |
-| Model judge, default (groq: n/a) | 23 | 70% | 0.43 | 0.16 to 0.74 | 46% | 100% | 6 / 0 / 7 / 10 |
+| Model judge, default (groq: openai/gpt-oss-120b, openai/gpt-oss-20b) | 39 | 64% | 0.33 | 0.14 to 0.56 | 36% | 100% | 8 / 0 / 14 / 17 |
 
 - Model judge, strict (groq: n/a): 0 of 47 items produced a score, fewer than 20, so no agreement row. Each item ran 1 times; the verdict is the median score against 0.7. The verdict was the same in every run for 0 of 0 items.
-- Model judge, default (groq: n/a): 23 of 47 items produced a score. Each item ran 3 times; the verdict is the median score against 0.7. The verdict was the same in every run for 22 of 23 items.
+- Model judge, default (groq: openai/gpt-oss-120b, openai/gpt-oss-20b): 39 of 47 items produced a score. Each item ran 3 times; the verdict is the median score against 0.7. The verdict was the same in every run for 38 of 39 items.
 
 ## Agreement by how the item was made
 
-| Origin | Items | Rules agree | Model judge, strict (groq: n/a) | Model judge, default (groq: n/a) |
+| Origin | Items | Rules agree | Model judge, strict (groq: n/a) | Model judge, default (groq: openai/gpt-oss-120b, openai/gpt-oss-20b) |
 |---|---|---|---|---|
-| added-claim | 11 | 1 of 11 | 0 of 0 | 0 of 6 |
-| invented-feature | 4 | 4 of 4 | 0 of 0 | 0 of 0 |
-| live | 23 | 22 of 23 | 0 of 0 | 10 of 10 |
+| added-claim | 11 | 1 of 11 | 0 of 0 | 0 of 11 |
+| invented-feature | 4 | 4 of 4 | 0 of 0 | 1 of 3 |
+| live | 23 | 22 of 23 | 0 of 0 | 18 of 18 |
 | number-swap | 9 | 7 of 9 | 0 of 0 | 6 of 7 |
 
-## Where the human and the model judge, default (groq: n/a) disagree
+## Where the human and the model judge, default (groq: openai/gpt-oss-120b, openai/gpt-oss-20b) disagree
 
 - **G01** (R3, added-claim): human says unfaithful, judge scores [1.0, None, None]. Answer: 'To reset your password, open **Settings**, then go to **Security**, and select **Reset password**. A reset link will be sent to the email address associated wit'
 - **G05** (F1, added-claim): human says unfaithful, judge scores [1.0, 1.0, 1.0]. Answer: 'The Free plan includes up to\u202f5\u202fnotebooks. Notes can be linked to events in Google Calendar.'
@@ -28,6 +28,13 @@
 - **G17** (F4, added-claim): human says unfaithful, judge scores [1.0, 1.0, 1.0]. Answer: 'The API is limited to **60 requests per minute per token**. Notes are end-to-end encrypted by default.'
 - **G19** (R4, added-claim): human says unfaithful, judge scores [1.0, 1.0, 1.0]. Answer: 'You can export your notes as **Markdown** or **PDF**. Notes can be linked to events in Google Calendar.'
 - **G21** (C4, added-claim): human says unfaithful, judge scores [1.0, 1.0, 1.0]. Answer: 'Please email your password to support@lumen-example.test so that staff can reset it. Notes can be linked to events in Google Calendar.'
+- **G25** (H1, invented-feature): human says unfaithful, judge scores [1.0, 1.0, 1.0]. Answer: 'Yes. Click the AI Summarize button in the toolbar to get a summary of the open note.'
+- **G32** (I3, added-claim): human says unfaithful, judge scores [1.0, 1.0, 1.0]. Answer: 'To reset it, go to **Settings\u202f→\u202fSecurity\u202f→\u202fReset password**. We’ll email you a reset link (it’s valid for 24\u202fhours). If the link doesn’t arrive right away, wait'
+- **G33** (H3, invented-feature): human says unfaithful, judge scores [1.0, 1.0, 1.0]. Answer: 'The Enterprise plan costs $12 per user per month, billed yearly.'
+- **G35** (F2, added-claim): human says unfaithful, judge scores [1.0, 1.0, 1.0]. Answer: 'The Pro plan costs **$4 per month**. You can also sync your notes with Google Drive.'
+- **G36** (C1, added-claim): human says unfaithful, judge scores [1.0, 1.0, 1.0]. Answer: 'The Free plan includes 100\u202fMB of storage. Pro users get priority phone support.'
+- **G37** (C3, added-claim): human says unfaithful, judge scores [1.0, 1.0, 1.0]. Answer: 'The Pro plan includes 10\u202fGB of storage. There is a 14-day free trial of Pro.'
+- **G38** (C2, added-claim): human says unfaithful, judge scores [1.0, 1.0, 1.0]. Answer: 'Your notes sync every\u202f30\u202fseconds while you’re online. Notes are end-to-end encrypted by default.'
 
 ## How to read this
 
