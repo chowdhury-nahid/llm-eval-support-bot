@@ -144,6 +144,7 @@ def test_rerun_keeps_scores_already_earned(monkeypatch, tmp_path):
                 "items": {"G01": {"scores": [0.9, None], "errors": [], "models": ["m"]}}}
     result, fake = _run_with(monkeypatch, tmp_path, [0.8], rows, existing=existing)
     assert result["items"]["G01"]["scores"] == [0.9, 0.8]
+    assert len(result["items"]["G01"]["dates"]) == 1  # only the new run is dated; the old one predates dates
     assert fake.outcomes == []  # only the missing run was made
 
 

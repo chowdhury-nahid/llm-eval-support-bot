@@ -18,6 +18,7 @@ labelling sheet: open only `golden.csv` while labelling, or the labels stop bein
 from __future__ import annotations
 
 import argparse
+import datetime
 import csv
 import json
 import random
@@ -177,6 +178,7 @@ def run_judge(rows: list[dict], provider, repeat: int, strict: bool = False, out
             print(f"stopping: {failures_in_a_row} calls in a row failed, the provider's quota is probably spent")
             break
         scores, models = list(kept), list(done.get("models", []))[:len(kept)]
+        dates = list(done.get("dates", []))[:len(kept)]
         errors = []
         tc = LLMTestCase(input=row["question"], actual_output=row["answer"],
                          retrieval_context=row["context"].split("\n---\n"))
@@ -187,6 +189,7 @@ def run_judge(rows: list[dict], provider, repeat: int, strict: bool = False, out
                 metric.measure(tc)
                 scores.append(metric.score)
                 models.append(provider.last_model)
+                dates.append(datetime.date.today().isoformat())
                 failures_in_a_row = 0
             except Exception as exc:  # a weak judge can return unparsable JSON, or a free tier runs out
                 errors.append(str(exc)[:200])
@@ -194,7 +197,8 @@ def run_judge(rows: list[dict], provider, repeat: int, strict: bool = False, out
                     failures_in_a_row += 1
         # Missing runs stay None so the item is tried again next time; scores already earned are kept.
         scores += [None] * (repeat - len(scores))
-        result["items"][row["item_id"]] = {"scores": scores, "errors": errors, "models": models}
+        result["items"][row["item_id"]] = {"scores": scores, "errors": errors, "models": models,
+                                           "dates": dates}  # runs span days on a free tier
         print(f"{row['item_id']}: {scores}", flush=True)
         if out:
             out.write_text(json.dumps(result, indent=2), encoding="utf-8")
