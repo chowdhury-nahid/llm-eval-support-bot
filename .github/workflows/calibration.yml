@@ -27,17 +27,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - name: Score the golden set with the model judge (default mode)
-        timeout-minutes: 150
-        continue-on-error: true
-        env:
-          DEEPEVAL_TELEMETRY_OPT_OUT: "YES"
-          EVAL_DELAY_SECONDS: "8"  # stay under the free tier's tokens per minute
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python -m evalbot.calibrate judge --provider "${{ inputs.provider || 'groq' }}" --repeat "${{ inputs.repeat || '3' }}"
+      # Strict first: it needs one run per item, so a day's quota covers more of it.
       - name: Score the golden set with the model judge (strict mode)
         timeout-minutes: 150
         continue-on-error: true
@@ -49,6 +39,17 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python -m evalbot.calibrate judge --strict --provider "${{ inputs.provider || 'groq' }}" --repeat 1
+      - name: Score the golden set with the model judge (default mode)
+        timeout-minutes: 150
+        continue-on-error: true
+        env:
+          DEEPEVAL_TELEMETRY_OPT_OUT: "YES"
+          EVAL_DELAY_SECONDS: "8"  # stay under the free tier's tokens per minute
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python -m evalbot.calibrate judge --provider "${{ inputs.provider || 'groq' }}" --repeat "${{ inputs.repeat || '3' }}"
       - name: Report, if every item is labelled
         if: always()
         run: python -m evalbot.calibrate report >> "$GITHUB_STEP_SUMMARY" || echo "Labels missing, report skipped" >> "$GITHUB_STEP_SUMMARY"
