@@ -46,3 +46,27 @@ I ran the workflow again 80 seconds apart, before the apostrophe fix. The log (t
 ## Limits of these runs
 
 Two runs, one free-tier model, 20 cases, 3 paraphrases per consistency case. Free-tier models change and answer differently between calls, so a re-run can differ. Nothing here ranks models. The retrieval step is deliberately simple, which is why C2 fails.
+
+## Can the model judge be trusted? (calibration, December 2026)
+
+I labelled 47 answers by hand as faithful or unfaithful to their retrieved passages: 23 real answers from the October run and 24 copies I altered on purpose (a changed number, an added claim the docs never make, an invented feature). Then the DeepEval faithfulness judge scored the same 47, in two settings, and I measured agreement with my labels. Full report: [calibration/REPORT.md](calibration/REPORT.md).
+
+| Rater vs my labels | Items | Agreement | Cohen's kappa (95% interval) | Unfaithful answers caught | False alarms |
+|---|---|---|---|---|---|
+| Fixed rules in this repo | 47 | 72% | 0.46 (0.23 to 0.69) | 13 of 25 | 1 |
+| DeepEval judge, default setting | 46 | 67% | 0.38 (0.18 to 0.60) | 10 of 25 | 0 |
+| DeepEval judge, strict setting | 45 | 93% | 0.87 (0.70 to 1.00) | 23 of 23 | 3 |
+
+**The default setting passed every answer with an added claim (0 of 11 caught) and two of the four invented features.** It scored "The Pro plan costs $4 per month. You can also sync your notes with Google Drive." as fully faithful. The cause is a documented default: DeepEval counts a claim that the passages neither support nor contradict as faithful unless `penalize_ambiguous_claims` is set. An unsupported addition is exactly that kind of claim, and it is the most common way a support bot hallucinates.
+
+**The strict setting caught every unfaithful answer but flagged three correct abstentions.** "That is not covered in the documentation." scored 0, because the judge could not find that statement in the passages. So strict mode trades missed hallucinations for false alarms on refusals, and refusals would need their own rule or a separate path in a real pipeline.
+
+**What I would do with this in production:** run the judge in strict mode, route answers that are an abstention to a fixed rule instead of the judge, and recheck agreement whenever the judge model or its settings change. A judge setting is a test configuration and needs its own test.
+
+Limits:
+
+- One labeller (me), so the reference is one person's judgment. A second labeller and an inter-rater kappa would be the next step.
+- 47 items, and the intervals are wide. Read the gap between default and strict as large; the exact figures less so.
+- Altered items carry deliberate defects, which are easier than real ones. On the 23 real answers alone, all three raters agreed with me on at least 20.
+- The free tier ran out several times, so the judge fell back from `openai/gpt-oss-120b` to `openai/gpt-oss-20b` for part of the run (the model per score is recorded in the JSON), and the runs span three days. Two items in each setting have no score (invalid JSON from the judge, or quota).
+- Self-consistency: in default mode, 44 of 46 items got the same verdict in all three runs. Strict mode ran once per item to save quota.

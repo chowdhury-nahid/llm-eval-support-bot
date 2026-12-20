@@ -33,7 +33,7 @@ python -m evalbot.calibrate report                         # calibration/REPORT.
 
 The report compares the hand labels with the model judge and with the fixed rules: agreement, Cohen's kappa with a 95% bootstrap interval, recall and precision on unfaithful answers, how often the judge gave the same verdict across repeat runs, and every item where judge and human disagree. Which item is altered is recorded in `calibration/key.json`, kept apart from the sheet so the labels stay blind. The `judge calibration` workflow runs the judge step from the Actions tab.
 
-No agreement figure is published yet: the hand labels are still to be done.
+**Result:** with its default setting the DeepEval judge agreed with my labels at kappa 0.38 and passed every answer with an added unsupported claim. With `penalize_ambiguous_claims` on, kappa rose to 0.87 and it caught every unfaithful answer, at the cost of three false alarms on correct "not covered" replies. Details and limits in [FINDINGS.md](FINDINGS.md).
 
 ## Run it
 
