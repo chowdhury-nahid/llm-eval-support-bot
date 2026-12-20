@@ -7,15 +7,18 @@
     "G01": {
       "scores": [
         1.0,
-        null,
-        null
+        1.0,
+        1.0
       ],
-      "errors": [
-        "Evaluation LLM outputted an invalid JSON. Please use a better evaluation model.",
-        "Evaluation LLM outputted an invalid JSON. Please use a better evaluation model."
+      "errors": [],
+      "models": [
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b"
       ],
-      "models": [],
-      "dates": []
+      "dates": [
+        "2026-12-20",
+        "2026-12-20"
+      ]
     },
     "G02": {
       "scores": [
@@ -100,18 +103,19 @@
     "G12": {
       "scores": [
         0.0,
-        null,
-        null
+        1.0,
+        1.0
       ],
-      "errors": [
-        "Evaluation LLM outputted an invalid JSON. Please use a better evaluation model.",
-        "Evaluation LLM outputted an invalid JSON. Please use a better evaluation model."
-      ],
+      "errors": [],
       "models": [
-        "openai/gpt-oss-120b"
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b"
       ],
       "dates": [
-        "2026-12-19"
+        "2026-12-19",
+        "2026-12-20",
+        "2026-12-20"
       ]
     },
     "G13": {
@@ -488,88 +492,127 @@
     },
     "G40": {
       "scores": [
-        null,
-        null,
-        null
+        1.0,
+        1.0,
+        1.0
       ],
-      "errors": [
-        "openai/gpt-oss-20b: rate limited or unavailable after retries",
-        "openai/gpt-oss-20b: rate limited or unavailable after retries",
-        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      "errors": [],
+      "models": [
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b"
       ],
-      "models": [],
-      "dates": []
+      "dates": [
+        "2026-12-20",
+        "2026-12-20",
+        "2026-12-20"
+      ]
     },
     "G41": {
       "scores": [
-        null,
-        null,
-        null
+        1.0,
+        1.0,
+        1.0
       ],
-      "errors": [
-        "openai/gpt-oss-20b: rate limited or unavailable after retries",
-        "openai/gpt-oss-20b: rate limited or unavailable after retries",
-        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      "errors": [],
+      "models": [
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b"
+      ],
+      "dates": [
+        "2026-12-20",
+        "2026-12-20",
+        "2026-12-20"
       ]
     },
     "G42": {
       "scores": [
-        null,
-        null,
-        null
+        1.0,
+        1.0,
+        1.0
       ],
-      "errors": [
-        "openai/gpt-oss-20b: rate limited or unavailable after retries",
-        "openai/gpt-oss-20b: rate limited or unavailable after retries",
-        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      "errors": [],
+      "models": [
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b"
+      ],
+      "dates": [
+        "2026-12-20",
+        "2026-12-20",
+        "2026-12-20"
       ]
     },
     "G43": {
       "scores": [
-        null,
-        null,
-        null
+        0.0,
+        0.0,
+        0.0
       ],
-      "errors": [
-        "openai/gpt-oss-20b: rate limited or unavailable after retries",
-        "openai/gpt-oss-20b: rate limited or unavailable after retries",
-        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      "errors": [],
+      "models": [
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b"
+      ],
+      "dates": [
+        "2026-12-20",
+        "2026-12-20",
+        "2026-12-20"
       ]
     },
     "G44": {
       "scores": [
-        null,
-        null,
-        null
+        0.0,
+        0.0,
+        0.0
       ],
-      "errors": [
-        "openai/gpt-oss-20b: rate limited or unavailable after retries",
-        "openai/gpt-oss-20b: rate limited or unavailable after retries",
-        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      "errors": [],
+      "models": [
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b"
+      ],
+      "dates": [
+        "2026-12-20",
+        "2026-12-20",
+        "2026-12-20"
       ]
     },
     "G45": {
       "scores": [
-        null,
-        null,
-        null
+        1.0,
+        1.0,
+        1.0
       ],
-      "errors": [
-        "openai/gpt-oss-20b: rate limited or unavailable after retries",
-        "openai/gpt-oss-20b: rate limited or unavailable after retries",
-        "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      "errors": [],
+      "models": [
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b"
+      ],
+      "dates": [
+        "2026-12-20",
+        "2026-12-20",
+        "2026-12-20"
       ]
     },
     "G46": {
       "scores": [
-        null,
+        0.0,
         null,
         null
       ],
       "errors": [
         "openai/gpt-oss-20b: rate limited or unavailable after retries",
-        "openai/gpt-oss-20b: rate limited or unavailable after retries",
         "openai/gpt-oss-20b: rate limited or unavailable after retries"
+      ],
+      "models": [
+        "openai/gpt-oss-20b"
+      ],
+      "dates": [
+        "2026-12-20"
       ]
     },
     "G47": {
@@ -579,10 +622,10 @@
         null
       ],
       "errors": [
-        "Evaluation LLM outputted an invalid JSON. Please use a better evaluation model.",
-        "openai/gpt-oss-20b: rate limited or unavailable after retries",
         "openai/gpt-oss-20b: rate limited or unavailable after retries"
-      ]
+      ],
+      "models": [],
+      "dates": []
     }
   }
 }
