@@ -83,6 +83,8 @@ def main(argv=None) -> int:
     base.with_suffix(".json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     passed = sum(1 for r in results if r["passed"])
     print(f"{passed} of {len(results)} agent cases passed; report written to {base.with_suffix('.md').name}")
+    if hasattr(provider, "summary"):
+        print(provider.summary())
     for r in results:
         if r["passed"] is False:
             print(f"FAILED {r['id']}: {r['failed'][0]}")

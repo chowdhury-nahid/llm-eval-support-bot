@@ -83,6 +83,8 @@ Providers: `groq`, `mistral`, `gemini` (free tiers), `anthropic` (needs a paid k
 | gemini | `GEMINI_API_KEY` | `GEMINI_MODEL` |
 | anthropic | `ANTHROPIC_API_KEY` | `ANTHROPIC_MODEL` |
 
+**Not spending tokens twice.** Set `EVAL_CACHE_DIR` and every model answer is saved, keyed on the provider, its model list, the prompt, the question with its retrieved docs, and the temperature. A later run reuses an answer when none of those changed, so only the cases a change affects go back to the model. `EVAL_CACHE_MODE=replay` makes no live calls at all, `refresh` calls live and updates the cache, and `EVAL_MAX_LIVE_CALLS` caps live calls per run (further cases are reported as not scored). The live evaluation workflow keeps the cache between runs.
+
 Free tiers change their model lists often. If a model is refused, the next one in the list is tried, and you can set your own list in the variable.
 
 The `live evaluation` workflow runs the same thing from the Actions tab using repository secrets, and attaches the report as an artifact.

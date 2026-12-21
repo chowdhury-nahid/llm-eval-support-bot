@@ -11,12 +11,21 @@ on:
         description: Also run the 10 agent trajectory cases
         type: boolean
         default: false
+      cache:
+        description: "Answer cache: use (reuse unchanged answers), refresh (call live and update), replay (no live calls)"
+        type: choice
+        options: [use, refresh, replay]
+        default: use
       judge:
         description: Also run the DeepEval faithfulness score
         type: boolean
         default: false
 permissions:
   contents: write
+env:
+  EVAL_CACHE_DIR: .cache/answers
+  EVAL_CACHE_MODE: ${{ inputs.cache }}
+  EVAL_MAX_LIVE_CALLS: "150"
 jobs:
   evaluate:
     runs-on: ubuntu-latest
@@ -26,6 +35,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      # Saved model answers, so an unchanged question costs no tokens on the next run.
+      - uses: actions/cache@v4
+        with:
+          path: .cache/answers
+          key: answers-${{ github.run_id }}
+          restore-keys: answers-
       - name: Run the cases
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
