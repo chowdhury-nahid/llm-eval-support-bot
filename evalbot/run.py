@@ -157,6 +157,8 @@ def main(argv=None) -> int:
     unscored = sum(1 for r in results if r["passed"] is None)
     print(f"{passed} passed, {len(failed)} failed, {unscored} not scored, of {len(results)} cases"
           + (f", {repeat} runs each" if repeat > 1 else "") + "; report written to reports/")
+    if hasattr(provider, "summary"):
+        print(provider.summary())
     for r in failed:
         print(f"FAILED {r['id']} ({r['type']}): {r['reason']}")
     for r in results:
