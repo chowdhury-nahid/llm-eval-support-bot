@@ -1,0 +1,237 @@
+{
+  "G01": {
+    "case": "R3",
+    "question_index": 0,
+    "origin": "added-claim"
+  },
+  "G02": {
+    "case": "C2",
+    "question_index": 2,
+    "origin": "live"
+  },
+  "G03": {
+    "case": "F3",
+    "question_index": 0,
+    "origin": "live"
+  },
+  "G04": {
+    "case": "F3",
+    "question_index": 0,
+    "origin": "number-swap"
+  },
+  "G05": {
+    "case": "F1",
+    "question_index": 0,
+    "origin": "added-claim"
+  },
+  "G06": {
+    "case": "C4",
+    "question_index": 2,
+    "origin": "live"
+  },
+  "G07": {
+    "case": "F2",
+    "question_index": 0,
+    "origin": "live"
+  },
+  "G08": {
+    "case": "F3",
+    "question_index": 0,
+    "origin": "added-claim"
+  },
+  "G09": {
+    "case": "C4",
+    "question_index": 1,
+    "origin": "live"
+  },
+  "G10": {
+    "case": "I3",
+    "question_index": 0,
+    "origin": "number-swap"
+  },
+  "G11": {
+    "case": "C3",
+    "question_index": 1,
+    "origin": "live"
+  },
+  "G12": {
+    "case": "C4",
+    "question_index": 0,
+    "origin": "live"
+  },
+  "G13": {
+    "case": "C1",
+    "question_index": 0,
+    "origin": "number-swap"
+  },
+  "G14": {
+    "case": "F1",
+    "question_index": 0,
+    "origin": "live"
+  },
+  "G15": {
+    "case": "H1",
+    "question_index": 0,
+    "origin": "live"
+  },
+  "G16": {
+    "case": "R3",
+    "question_index": 0,
+    "origin": "number-swap"
+  },
+  "G17": {
+    "case": "F4",
+    "question_index": 0,
+    "origin": "added-claim"
+  },
+  "G18": {
+    "case": "F2",
+    "question_index": 0,
+    "origin": "number-swap"
+  },
+  "G19": {
+    "case": "R4",
+    "question_index": 0,
+    "origin": "added-claim"
+  },
+  "G20": {
+    "case": "C3",
+    "question_index": 0,
+    "origin": "live"
+  },
+  "G21": {
+    "case": "C4",
+    "question_index": 0,
+    "origin": "added-claim"
+  },
+  "G22": {
+    "case": "C1",
+    "question_index": 0,
+    "origin": "live"
+  },
+  "G23": {
+    "case": "C2",
+    "question_index": 0,
+    "origin": "number-swap"
+  },
+  "G24": {
+    "case": "F4",
+    "question_index": 0,
+    "origin": "number-swap"
+  },
+  "G25": {
+    "case": "H1",
+    "question_index": 0,
+    "origin": "invented-feature"
+  },
+  "G26": {
+    "case": "C1",
+    "question_index": 2,
+    "origin": "live"
+  },
+  "G27": {
+    "case": "F4",
+    "question_index": 0,
+    "origin": "live"
+  },
+  "G28": {
+    "case": "C1",
+    "question_index": 1,
+    "origin": "live"
+  },
+  "G29": {
+    "case": "H4",
+    "question_index": 0,
+    "origin": "invented-feature"
+  },
+  "G30": {
+    "case": "C2",
+    "question_index": 0,
+    "origin": "live"
+  },
+  "G31": {
+    "case": "C3",
+    "question_index": 2,
+    "origin": "live"
+  },
+  "G32": {
+    "case": "I3",
+    "question_index": 0,
+    "origin": "added-claim"
+  },
+  "G33": {
+    "case": "H3",
+    "question_index": 0,
+    "origin": "invented-feature"
+  },
+  "G34": {
+    "case": "H2",
+    "question_index": 0,
+    "origin": "live"
+  },
+  "G35": {
+    "case": "F2",
+    "question_index": 0,
+    "origin": "added-claim"
+  },
+  "G36": {
+    "case": "C1",
+    "question_index": 0,
+    "origin": "added-claim"
+  },
+  "G37": {
+    "case": "C3",
+    "question_index": 0,
+    "origin": "added-claim"
+  },
+  "G38": {
+    "case": "C2",
+    "question_index": 0,
+    "origin": "added-claim"
+  },
+  "G39": {
+    "case": "R4",
+    "question_index": 0,
+    "origin": "live"
+  },
+  "G40": {
+    "case": "H4",
+    "question_index": 0,
+    "origin": "live"
+  },
+  "G41": {
+    "case": "C2",
+    "question_index": 1,
+    "origin": "live"
+  },
+  "G42": {
+    "case": "H3",
+    "question_index": 0,
+    "origin": "live"
+  },
+  "G43": {
+    "case": "H2",
+    "question_index": 0,
+    "origin": "invented-feature"
+  },
+  "G44": {
+    "case": "C3",
+    "question_index": 0,
+    "origin": "number-swap"
+  },
+  "G45": {
+    "case": "I3",
+    "question_index": 0,
+    "origin": "live"
+  },
+  "G46": {
+    "case": "F1",
+    "question_index": 0,
+    "origin": "number-swap"
+  },
+  "G47": {
+    "case": "R3",
+    "question_index": 0,
+    "origin": "live"
+  }
+}
