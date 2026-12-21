@@ -7,6 +7,10 @@ on:
         type: choice
         options: [groq, mistral, gemini, anthropic]
         default: groq
+      cases:
+        description: Run the 20 answer cases (turn off for an agent-only run that spends no tokens on them)
+        type: boolean
+        default: true
       agent:
         description: Also run the 10 agent trajectory cases
         type: boolean
@@ -42,6 +46,7 @@ jobs:
           key: answers-${{ github.run_id }}
           restore-keys: answers-
       - name: Run the cases
+        if: ${{ inputs.cases }}
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}

@@ -5,7 +5,9 @@ environment variable. A model the account cannot use is skipped and the next one
 """
 from __future__ import annotations
 
+import json
 import os
+import re
 import time
 
 import requests
@@ -13,6 +15,50 @@ import requests
 
 class ProviderError(RuntimeError):
     pass
+
+
+class NativeToolCall(ProviderError):
+    """The model answered with its own tool-call format, which the provider rejected (no tools were sent).
+
+    Groq's gpt-oss models do this when a prompt describes tools: the request fails with HTTP 400
+    `tool_use_failed` and the attempted call is returned as `failed_generation`.
+    """
+
+    def __init__(self, generation: str):
+        super().__init__(f"model used native tool calling: {generation[:120]}")
+        self.generation = generation
+
+
+def translate_native_call(generation: str) -> str | None:
+    """Turn a rejected native tool call into the agent's JSON protocol, or None if it cannot be read.
+
+    Handles the two shapes seen in Groq errors: {"name": .., "arguments": {..}} (also inside a list)
+    and <function=name{..}>.
+    """
+    text = generation.strip()
+    name, args = None, None
+    try:
+        data = json.loads(text)
+        if isinstance(data, list) and data:
+            data = data[0]
+        if isinstance(data, dict):
+            name, args = data.get("name"), data.get("arguments", data.get("parameters", {}))
+    except ValueError:
+        m = re.match(r"<function=([\w.-]+)>?\s*(\{.*\})\s*(?:</function>)?$", text, re.S)
+        if m:
+            name = m.group(1)
+            try:
+                args = json.loads(m.group(2))
+            except ValueError:
+                return None
+    if isinstance(args, str):
+        try:
+            args = json.loads(args)
+        except ValueError:
+            return None
+    if not isinstance(name, str) or not isinstance(args, dict):
+        return None
+    return json.dumps({"tool": name.split(".")[-1], "args": args})
 
 
 # name -> (chat completions url, key variable, model variable, default models)
@@ -91,6 +137,11 @@ class Provider:
             if resp.status_code == 429:
                 time.sleep(2 ** attempt * 3)
                 continue
+            if resp.status_code == 400:
+                error = _error_body(resp)
+                if error.get("code") == "tool_use_failed":
+                    # A per-request generation problem, not a model this key cannot use: do not skip it.
+                    raise NativeToolCall(str(error.get("failed_generation", "")))
             if resp.status_code in (400, 403, 404):
                 # A model this key cannot use: skip it for the rest of the run.
                 self._skip.add(model)
@@ -103,12 +154,31 @@ class Provider:
         raise ProviderError("rate limited or unavailable after retries")
 
 
+def _error_body(resp) -> dict:
+    try:
+        error = resp.json().get("error", {})
+    except ValueError:
+        return {}
+    return error if isinstance(error, dict) else {}
+
+
 class OpenAICompatible(Provider):
     def __init__(self, name: str, models: list[str], url: str, key: str, min_interval: float = 0.0):
         super().__init__(models, min_interval)
         self.name, self.url, self.key = name, url, key
+        self.native_tool_calls = 0  # rejected native calls translated into the JSON protocol
 
     def _call(self, model, system, user, temperature):
+        try:
+            return self._request(model, system, user, temperature)
+        except NativeToolCall as exc:
+            translated = translate_native_call(exc.generation)
+            if translated is None:
+                raise
+            self.native_tool_calls += 1
+            return translated
+
+    def _request(self, model, system, user, temperature):
         data = self._post(
             model,
             self.url,
