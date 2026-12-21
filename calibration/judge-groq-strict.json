@@ -6,13 +6,15 @@
   "items": {
     "G01": {
       "scores": [
-        null
+        0.75
       ],
-      "errors": [
-        "Evaluation LLM outputted an invalid JSON. Please use a better evaluation model."
+      "errors": [],
+      "models": [
+        "openai/gpt-oss-120b"
       ],
-      "models": [],
-      "dates": []
+      "dates": [
+        "2026-12-21"
+      ]
     },
     "G02": {
       "scores": [

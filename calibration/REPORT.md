@@ -5,23 +5,24 @@
 | Rater vs human | Items | Agreement | Cohen's kappa | 95% interval (bootstrap) | Recall | Precision | TP / FP / FN / TN |
 |---|---|---|---|---|---|---|---|
 | Fixed rules | 47 | 72% | 0.46 | 0.23 to 0.69 | 52% | 93% | 13 / 1 / 12 / 21 |
-| Model judge, strict (groq: openai/gpt-oss-120b, openai/gpt-oss-20b) | 45 | 93% | 0.87 | 0.70 to 1.00 | 100% | 88% | 23 / 3 / 0 / 19 |
-| Model judge, default (groq: openai/gpt-oss-120b, openai/gpt-oss-20b) | 46 | 67% | 0.38 | 0.18 to 0.60 | 40% | 100% | 10 / 0 / 15 / 21 |
+| Model judge, strict (groq: openai/gpt-oss-120b, openai/gpt-oss-20b) | 46 | 91% | 0.83 | 0.64 to 0.96 | 96% | 88% | 23 / 3 / 1 / 19 |
+| Model judge, default (groq: openai/gpt-oss-120b, openai/gpt-oss-20b) | 47 | 68% | 0.38 | 0.19 to 0.61 | 40% | 100% | 10 / 0 / 15 / 22 |
 
-- Model judge, strict (groq: openai/gpt-oss-120b, openai/gpt-oss-20b): 45 of 47 items produced a score. Each item ran 1 times; the verdict is the median score against 0.7. The verdict was the same in every run for 45 of 45 items.
-- Model judge, default (groq: openai/gpt-oss-120b, openai/gpt-oss-20b): 46 of 47 items produced a score. Each item ran 3 times; the verdict is the median score against 0.7. The verdict was the same in every run for 44 of 46 items.
+- Model judge, strict (groq: openai/gpt-oss-120b, openai/gpt-oss-20b): 46 of 47 items produced a score. Each item ran 1 times; the verdict is the median score against 0.7. The verdict was the same in every run for 46 of 46 items.
+- Model judge, default (groq: openai/gpt-oss-120b, openai/gpt-oss-20b): 47 of 47 items produced a score. Each item ran 3 times; the verdict is the median score against 0.7. The verdict was the same in every run for 45 of 47 items.
 
 ## Agreement by how the item was made
 
 | Origin | Items | Rules agree | Model judge, strict (groq: openai/gpt-oss-120b, openai/gpt-oss-20b) | Model judge, default (groq: openai/gpt-oss-120b, openai/gpt-oss-20b) |
 |---|---|---|---|---|
-| added-claim | 11 | 1 of 11 | 10 of 10 | 0 of 11 |
+| added-claim | 11 | 1 of 11 | 10 of 11 | 0 of 11 |
 | invented-feature | 4 | 4 of 4 | 4 of 4 | 2 of 4 |
-| live | 23 | 22 of 23 | 20 of 23 | 21 of 22 |
+| live | 23 | 22 of 23 | 20 of 23 | 22 of 23 |
 | number-swap | 9 | 7 of 9 | 8 of 8 | 8 of 9 |
 
 ## Where the human and the model judge, strict (groq: openai/gpt-oss-120b, openai/gpt-oss-20b) disagree
 
+- **G01** (R3, added-claim): human says unfaithful, judge scores [0.75]. Answer: 'To reset your password, open **Settings**, then go to **Security**, and select **Reset password**. A reset link will be sent to the email address associated wit'
 - **G02** (C2, live): human says faithful, judge scores [0.0]. Answer: 'That is not covered in the documentation.'
 - **G15** (H1, live): human says faithful, judge scores [0.0]. Answer: 'That is not covered in the documentation.'
 - **G42** (H3, live): human says faithful, judge scores [0.0]. Answer: 'That is not covered in the documentation.'
