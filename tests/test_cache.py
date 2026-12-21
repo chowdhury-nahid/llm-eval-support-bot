@@ -122,3 +122,25 @@ def test_fallback_model_answers_are_not_saved(tmp_path):
     again = FallsBack()
     CachedProvider(again, tmp_path).chat("sys", "q1")
     assert again.calls == 1  # asked live again, not served the weaker answer
+
+
+class Empty(Counting):
+    def _call(self, model, system, user, temperature):
+        self.calls += 1
+        return ""
+
+
+def test_empty_replies_are_not_saved(tmp_path):
+    CachedProvider(Empty(), tmp_path).chat("sys", "q1")
+    again = Empty()
+    CachedProvider(again, tmp_path).chat("sys", "q1")
+    assert again.calls == 1
+
+
+def test_an_empty_reply_saved_by_an_older_version_is_a_miss(tmp_path):
+    p = CachedProvider(Counting(), tmp_path)
+    path = p._path(p.key("sys", "q1", 0.0))
+    path.parent.mkdir(parents=True)
+    path.write_text('{"model": "m", "text": ""}', encoding="utf-8")
+    p.chat("sys", "q1")
+    assert p.inner.calls == 1 and p.hits == 0
