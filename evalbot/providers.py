@@ -178,6 +178,13 @@ def resolve_delay(delay: float | None = None) -> float:
 
 
 def get_provider(name: str | None = None, delay: float | None = None) -> Provider:
+    """A provider by name, wrapped in the answer cache when EVAL_CACHE_DIR or EVAL_MAX_LIVE_CALLS is set."""
+    from .cache import wrap_from_env
+
+    return wrap_from_env(_make_provider(name, delay))
+
+
+def _make_provider(name: str | None = None, delay: float | None = None) -> Provider:
     name = (name or os.environ.get("EVAL_PROVIDER") or "offline").lower()
     if name == "offline":
         return Offline()
