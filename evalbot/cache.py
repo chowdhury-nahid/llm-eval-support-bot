@@ -4,6 +4,14 @@ Every chat call is keyed on what decides the answer: the provider, its model lis
 the user message (which holds the retrieved docs) and the temperature. Change any of them and the key
 changes, so only the affected calls go to the model again.
 
+The same call made twice in one run (``--repeat``, or the judge scoring an item several times) is the
+second, third ... occurrence, and each occurrence has its own entry. Repeats therefore stay independent
+samples instead of all returning the first saved answer.
+
+An answer from a fallback model (any model after the first in the list, used when the first is rate
+limited) is returned but not saved, so the next run asks the first model again rather than keeping the
+weaker answer for good.
+
 Set by environment variables, so every runner (cases, agent, judge, calibration) gets it unchanged:
 
     EVAL_CACHE_DIR=.cache/answers   where answers are kept (unset: no cache)
@@ -36,6 +44,8 @@ class CachedProvider:
         self.max_live_calls = max_live_calls
         self.live_calls = self.hits = self.misses = 0
         self.cached_model = ""
+        self.fallback_answers = 0
+        self._seen: dict[str, int] = {}
 
     def __getattr__(self, name):  # name, models, min_interval ... come from the wrapped provider
         return getattr(self.inner, name)
@@ -44,15 +54,20 @@ class CachedProvider:
     def last_model(self) -> str:
         return self.inner.last_model or self.cached_model
 
-    def key(self, system: str, user: str, temperature: float) -> str:
-        raw = json.dumps([self.inner.name, list(self.inner.models), system, user, temperature])
-        return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+    def key(self, system: str, user: str, temperature: float, occurrence: int = 0) -> str:
+        parts = [self.inner.name, list(self.inner.models), system, user, temperature]
+        if occurrence:  # the first occurrence keeps the original key, so existing caches stay valid
+            parts.append(occurrence)
+        return hashlib.sha256(json.dumps(parts).encode("utf-8")).hexdigest()
 
     def _path(self, key: str) -> Path | None:
         return self.cache_dir / key[:2] / f"{key}.json" if self.cache_dir else None
 
     def chat(self, system: str, user: str, temperature: float = 0.0) -> str:
-        path = self._path(self.key(system, user, temperature))
+        base = self.key(system, user, temperature)
+        occurrence = self._seen.get(base, 0)
+        self._seen[base] = occurrence + 1
+        path = self._path(self.key(system, user, temperature, occurrence))
         if path and self.mode != "refresh" and path.exists():
             saved = json.loads(path.read_text(encoding="utf-8"))
             self.hits += 1
@@ -65,7 +80,9 @@ class CachedProvider:
             raise ProviderError(f"live-call cap of {self.max_live_calls} reached for this run")
         self.live_calls += 1
         text = self.inner.chat(system, user, temperature)
-        if path:
+        if self.inner.models and self.inner.last_model and self.inner.last_model != self.inner.models[0]:
+            self.fallback_answers += 1  # not saved: the next run should try the first model again
+        elif path:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps({"model": self.inner.last_model, "text": text}), encoding="utf-8")
         return text
@@ -73,6 +90,7 @@ class CachedProvider:
     def summary(self) -> str:
         return (f"answer cache: {self.hits} reused, {self.live_calls} live calls"
                 + (f", {self.misses} not in cache" if self.misses else "")
+                + (f", {self.fallback_answers} from a fallback model (not saved)" if self.fallback_answers else "")
                 + (f" (cap {self.max_live_calls})" if self.max_live_calls is not None else ""))
 
 

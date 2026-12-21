@@ -1,11 +1,6 @@
 name: judge calibration
 on:
-  # Runs when the labelling sheet or the calibration code changes, and on demand from the Actions tab.
-  push:
-    paths:
-      - calibration/golden.csv
-      - evalbot/calibrate.py
-      - .github/workflows/calibration.yml
+  # On demand from the Actions tab only: each run spends judge tokens, so a code push must not start one.
   workflow_dispatch:
     inputs:
       provider:

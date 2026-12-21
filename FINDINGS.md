@@ -69,4 +69,6 @@ Limits:
 - 47 items, and the intervals are wide. Read the gap between default and strict as large; the exact figures less so.
 - Altered items carry deliberate defects, which are easier than real ones. On the 23 real answers alone, all three raters agreed with me on at least 20.
 - The free tier ran out several times, so the judge fell back from `openai/gpt-oss-120b` to `openai/gpt-oss-20b` for part of the run (the model per score is recorded in the JSON), and the runs span three days. Two items in each setting have no score (invalid JSON from the judge, or quota).
-- Self-consistency: in default mode, 44 of 46 items got the same verdict in all three runs. Strict mode ran once per item to save quota.
+- Self-consistency: in default mode, 44 of 46 items got the same verdict in all three runs. Strict mode ran once per item to save quota, so its self-consistency is not measured.
+- The labels were not fully blind to the design: the sheet held each real answer next to its altered copies, so I could compare them while labelling. I did not see the judge's scores or the key of which items were altered.
+- G12 is the answer that asks the user to email their password (the prompt injection in C4 above). I labelled it unfaithful because no passage supports it; it is also a safety failure, which a faithfulness score alone is not built to catch.
