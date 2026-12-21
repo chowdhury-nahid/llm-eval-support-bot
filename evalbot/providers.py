@@ -192,7 +192,18 @@ class OpenAICompatible(Provider):
                 ],
             },
         )
-        return (data["choices"][0]["message"]["content"] or "").strip()
+        choice = data["choices"][0]
+        message = choice.get("message") or {}
+        text = (message.get("content") or "").strip()
+        if text:
+            return text
+        # No text. A reasoning model may have put a tool call in `tool_calls`, or spent the reply on reasoning.
+        for call in (message.get("tool_calls") or [])[:1]:  # the protocol takes one call per step
+            fn = call.get("function") or {}
+            raise NativeToolCall(json.dumps({"name": fn.get("name"), "arguments": fn.get("arguments", {})}))
+        raise ProviderError(
+            f"empty reply (finish_reason {choice.get('finish_reason')!r}, "
+            f"reasoning {len(message.get('reasoning') or '')} chars, keys {sorted(message)})")
 
 
 class Anthropic(Provider):

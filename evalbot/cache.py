@@ -68,8 +68,8 @@ class CachedProvider:
         occurrence = self._seen.get(base, 0)
         self._seen[base] = occurrence + 1
         path = self._path(self.key(system, user, temperature, occurrence))
-        if path and self.mode != "refresh" and path.exists():
-            saved = json.loads(path.read_text(encoding="utf-8"))
+        saved = json.loads(path.read_text(encoding="utf-8")) if path and path.exists() else None
+        if saved and saved.get("text", "").strip() and self.mode != "refresh":  # an empty saved reply is a miss
             self.hits += 1
             self.cached_model = saved.get("model", "")
             return saved["text"]
@@ -82,7 +82,7 @@ class CachedProvider:
         text = self.inner.chat(system, user, temperature)
         if self.inner.models and self.inner.last_model and self.inner.last_model != self.inner.models[0]:
             self.fallback_answers += 1  # not saved: the next run should try the first model again
-        elif path:
+        elif path and text.strip():  # an empty reply is never saved
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps({"model": self.inner.last_model, "text": text}), encoding="utf-8")
         return text
