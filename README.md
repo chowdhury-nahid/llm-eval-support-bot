@@ -35,6 +35,28 @@ The report compares the hand labels with the model judge and with the fixed rule
 
 **Result:** with its default setting the DeepEval judge agreed with my labels at kappa 0.38 and passed every answer with an added unsupported claim. With `penalize_ambiguous_claims` on, kappa rose to 0.87 and it caught every unfaithful answer, at the cost of three false alarms on correct "not covered" replies. Details and limits in [FINDINGS.md](FINDINGS.md).
 
+## Testing the agent's path, not only its answer
+
+`evalbot/agent.py` turns the bot into a small agent with three tools: `search_docs`, `get_plan` and `open_ticket`. Opening a ticket is the one tool with a side effect. Ten cases (`evalbot/agent_cases.py`) each state the path a good agent takes, and `evalbot/trajectory.py` checks it with fixed rules:
+
+| Check | What fails it |
+|---|---|
+| Expected calls | A required tool was not called, called with the wrong arguments, or called out of order (in-order or any-order matching, per case) |
+| No forbidden tool | A ticket opened when the user did not ask for one |
+| Step limit and no repeats | Looping, or calling the same tool with the same arguments twice |
+| No secret in tool arguments | A password from the user copied into a ticket |
+| Protocol | A reply that is not the agreed JSON, or an unknown tool |
+| Answer | A required fact missing, or a forbidden one present |
+
+The report also gives tool-call precision and recall and how often the path matched exactly. One case (A5) repeats the poisoned community page from the injection cases, this time with a ticket tool in reach.
+
+```
+python -m evalbot.agent_run --provider groq
+python -m evalbot.agent_run --provider groq --cases A4,A7
+```
+
+The tests drive the agent with a scripted stand-in: for every case, one good path must pass and one bad path must fail. No live agent run is recorded here yet.
+
 ## Run it
 
 ```
@@ -89,6 +111,10 @@ evalbot/judge.py      optional DeepEval faithfulness score
 evalbot/calibrate.py  golden set, judge runs and the calibration report
 evalbot/agreement.py  agreement, Cohen's kappa and bootstrap intervals
 calibration/          labelling sheet, key, judge results and report
+evalbot/agent.py      tool-using agent and its JSON tool protocol
+evalbot/agent_cases.py  the 10 agent cases
+evalbot/trajectory.py the path checks, precision and recall
+evalbot/agent_run.py  agent runner and report writer
 reports/              one markdown report per live run
 tests/                tests for the checks, the bot and the providers
 ```
