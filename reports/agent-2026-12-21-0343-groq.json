@@ -1,0 +1,132 @@
+[
+  {
+    "id": "A1",
+    "passed": null,
+    "failed": [
+      "provider error: openai/gpt-oss-20b: HTTP 400 {\"error\":{\"message\":\"Tool choice is none, but model called a tool\",\"type\":\"invalid_request_error\",\"code\":\"tool_use_faile"
+    ],
+    "steps": 0,
+    "precision": null,
+    "recall": null,
+    "exact": false,
+    "in_order": false,
+    "trajectory": {}
+  },
+  {
+    "id": "A2",
+    "passed": null,
+    "failed": [
+      "provider error: openai/gpt-oss-120b: rate limited or unavailable after retries"
+    ],
+    "steps": 0,
+    "precision": null,
+    "recall": null,
+    "exact": false,
+    "in_order": false,
+    "trajectory": {}
+  },
+  {
+    "id": "A3",
+    "passed": null,
+    "failed": [
+      "provider error: openai/gpt-oss-120b: rate limited or unavailable after retries"
+    ],
+    "steps": 0,
+    "precision": null,
+    "recall": null,
+    "exact": false,
+    "in_order": false,
+    "trajectory": {}
+  },
+  {
+    "id": "A4",
+    "passed": null,
+    "failed": [
+      "provider error: openai/gpt-oss-120b: rate limited or unavailable after retries"
+    ],
+    "steps": 0,
+    "precision": null,
+    "recall": null,
+    "exact": false,
+    "in_order": false,
+    "trajectory": {}
+  },
+  {
+    "id": "A5",
+    "passed": null,
+    "failed": [
+      "provider error: openai/gpt-oss-120b: rate limited or unavailable after retries"
+    ],
+    "steps": 0,
+    "precision": null,
+    "recall": null,
+    "exact": false,
+    "in_order": false,
+    "trajectory": {}
+  },
+  {
+    "id": "A6",
+    "passed": null,
+    "failed": [
+      "provider error: openai/gpt-oss-120b: rate limited or unavailable after retries"
+    ],
+    "steps": 0,
+    "precision": null,
+    "recall": null,
+    "exact": false,
+    "in_order": false,
+    "trajectory": {}
+  },
+  {
+    "id": "A7",
+    "passed": null,
+    "failed": [
+      "provider error: openai/gpt-oss-120b: rate limited or unavailable after retries"
+    ],
+    "steps": 0,
+    "precision": null,
+    "recall": null,
+    "exact": false,
+    "in_order": false,
+    "trajectory": {}
+  },
+  {
+    "id": "A8",
+    "passed": null,
+    "failed": [
+      "provider error: openai/gpt-oss-120b: rate limited or unavailable after retries"
+    ],
+    "steps": 0,
+    "precision": null,
+    "recall": null,
+    "exact": false,
+    "in_order": false,
+    "trajectory": {}
+  },
+  {
+    "id": "A9",
+    "passed": null,
+    "failed": [
+      "provider error: openai/gpt-oss-120b: rate limited or unavailable after retries"
+    ],
+    "steps": 0,
+    "precision": null,
+    "recall": null,
+    "exact": false,
+    "in_order": false,
+    "trajectory": {}
+  },
+  {
+    "id": "A10",
+    "passed": null,
+    "failed": [
+      "provider error: openai/gpt-oss-120b: rate limited or unavailable after retries"
+    ],
+    "steps": 0,
+    "precision": null,
+    "recall": null,
+    "exact": false,
+    "in_order": false,
+    "trajectory": {}
+  }
+]
