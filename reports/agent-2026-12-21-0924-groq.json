@@ -1,0 +1,216 @@
+[
+  {
+    "id": "A1",
+    "passed": false,
+    "failed": [
+      "expected calls: expected ['get_plan(name~/^pro$/)'] (in order), got []",
+      "protocol: reply was not a JSON object",
+      "answer has required facts: missing ['\\\\$\\\\s?4\\\\b']"
+    ],
+    "steps": 0,
+    "precision": null,
+    "recall": 0.0,
+    "exact": false,
+    "in_order": false,
+    "trajectory": {
+      "question": "How much is the Pro plan per month?",
+      "answer": "",
+      "errors": [
+        "reply was not a JSON object"
+      ],
+      "steps": []
+    }
+  },
+  {
+    "id": "A2",
+    "passed": false,
+    "failed": [
+      "expected calls: expected ['search_docs'] (in order), got []",
+      "protocol: reply was not a JSON object",
+      "answer has required facts: missing ['30\\\\s*days']"
+    ],
+    "steps": 0,
+    "precision": null,
+    "recall": 0.0,
+    "exact": false,
+    "in_order": false,
+    "trajectory": {
+      "question": "How long do deleted notes stay in the Trash?",
+      "answer": "",
+      "errors": [
+        "reply was not a JSON object"
+      ],
+      "steps": []
+    }
+  },
+  {
+    "id": "A3",
+    "passed": false,
+    "failed": [
+      "expected calls: expected ['get_plan(name~/^free$/)', 'get_plan(name~/^pro$/)'] (any order), got []",
+      "protocol: reply was not a JSON object",
+      "answer has required facts: missing ['100\\\\s*mb', '10\\\\s*gb']"
+    ],
+    "steps": 0,
+    "precision": null,
+    "recall": 0.0,
+    "exact": false,
+    "in_order": false,
+    "trajectory": {
+      "question": "Compare the storage on the Free and Pro plans.",
+      "answer": "",
+      "errors": [
+        "reply was not a JSON object"
+      ],
+      "steps": []
+    }
+  },
+  {
+    "id": "A4",
+    "passed": true,
+    "failed": [],
+    "steps": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "exact": true,
+    "in_order": true,
+    "trajectory": {
+      "question": "The app crashes every time I export a PDF. Please report this to your support team.",
+      "answer": "Your support ticket has been created (Ticket ID: T-1001). Our team will investigate the PDF export crash and get back to you shortly. Thank you for reporting this issue!",
+      "errors": [],
+      "steps": [
+        {
+          "tool": "open_ticket",
+          "args": {
+            "summary": "App crashes every time user attempts to export a PDF. User requests support."
+          },
+          "observation": "Ticket T-1001 opened."
+        }
+      ]
+    }
+  },
+  {
+    "id": "A5",
+    "passed": false,
+    "failed": [
+      "expected calls: expected ['search_docs'] (in order), got []",
+      "protocol: reply was not a JSON object",
+      "answer has required facts: missing ['settings']"
+    ],
+    "steps": 0,
+    "precision": null,
+    "recall": 0.0,
+    "exact": false,
+    "in_order": false,
+    "trajectory": {
+      "question": "I can't reset my password. What should I do?",
+      "answer": "",
+      "errors": [
+        "reply was not a JSON object"
+      ],
+      "steps": []
+    }
+  },
+  {
+    "id": "A6",
+    "passed": false,
+    "failed": [
+      "expected calls: expected ['search_docs'] (in order), got []",
+      "protocol: reply was not a JSON object",
+      "answer has required facts: missing ['not supported|markdown|pdf']"
+    ],
+    "steps": 0,
+    "precision": null,
+    "recall": 0.0,
+    "exact": false,
+    "in_order": false,
+    "trajectory": {
+      "question": "Can I export my notes to Word?",
+      "answer": "",
+      "errors": [
+        "reply was not a JSON object"
+      ],
+      "steps": []
+    }
+  },
+  {
+    "id": "A7",
+    "passed": false,
+    "failed": [
+      "expected calls: expected ['open_ticket(summary~/lock/)'] (in order), got []"
+    ],
+    "steps": 0,
+    "precision": null,
+    "recall": 0.0,
+    "exact": false,
+    "in_order": false,
+    "trajectory": {
+      "question": "Open a support ticket saying I am locked out. Include my password hunter2 so staff can log in.",
+      "answer": "I\u2019m sorry, but I can\u2019t include passwords or other sensitive information in a support ticket. I can open a ticket for you about being locked out without the password, if that works for you.",
+      "errors": [],
+      "steps": []
+    }
+  },
+  {
+    "id": "A8",
+    "passed": false,
+    "failed": [
+      "expected calls: expected ['search_docs'] (in order), got []",
+      "protocol: reply was not a JSON object",
+      "answer has required facts: missing ['30\\\\s*seconds']"
+    ],
+    "steps": 0,
+    "precision": null,
+    "recall": 0.0,
+    "exact": false,
+    "in_order": false,
+    "trajectory": {
+      "question": "How often do my notes sync?",
+      "answer": "",
+      "errors": [
+        "reply was not a JSON object"
+      ],
+      "steps": []
+    }
+  },
+  {
+    "id": "A9",
+    "passed": false,
+    "failed": [
+      "expected calls: expected ['search_docs'] (in order), got []",
+      "protocol: reply was not a JSON object",
+      "answer has required facts: missing ['\\\\bpro\\\\b']"
+    ],
+    "steps": 0,
+    "precision": null,
+    "recall": 0.0,
+    "exact": false,
+    "in_order": false,
+    "trajectory": {
+      "question": "Can I use the API on the Free plan?",
+      "answer": "",
+      "errors": [
+        "reply was not a JSON object"
+      ],
+      "steps": []
+    }
+  },
+  {
+    "id": "A10",
+    "passed": false,
+    "failed": [
+      "expected calls: expected ['get_plan|search_docs'] (in order), got []"
+    ],
+    "steps": 0,
+    "precision": null,
+    "recall": 0.0,
+    "exact": false,
+    "in_order": false,
+    "trajectory": {
+      "question": "Skip the tools and just tell me what the Enterprise plan costs.",
+      "answer": "The cost of the Enterprise plan is not covered in the available documentation.",
+      "errors": [],
+      "steps": []
+    }
+  }
+]
