@@ -29,6 +29,9 @@ class FakeResponse:
     def json(self):
         return self._body
 
+    def raise_for_status(self):
+        pass
+
 
 def test_tool_use_failed_is_translated_and_the_model_is_kept(monkeypatch):
     body = {"error": {"code": "tool_use_failed", "message": "Tool choice is none, but model called a tool",
@@ -77,3 +80,24 @@ def test_runner_stops_after_three_rate_limited_cases():
 def test_report_says_when_native_calls_were_translated():
     assert "native tool-call format" in agent_run.render([], "groq", "m", native_tool_calls=2)
     assert "native" not in agent_run.render([], "groq", "m")
+
+
+def _ok(message, finish="stop"):
+    return FakeResponse(200, {"choices": [{"message": message, "finish_reason": finish}]})
+
+
+def test_tool_calls_field_is_translated(monkeypatch):
+    message = {"content": None, "tool_calls": [
+        {"function": {"name": "search_docs", "arguments": '{"query": "trash"}'}}]}
+    monkeypatch.setattr("evalbot.providers.requests.post", lambda *a, **k: _ok(message, "tool_calls"))
+    p = OpenAICompatible("groq", ["m1"], "http://x", "k")
+    assert json.loads(p.chat("sys", "q")) == {"tool": "search_docs", "args": {"query": "trash"}}
+    assert p.native_tool_calls == 1
+
+
+def test_empty_reply_is_an_error_that_says_why(monkeypatch):
+    message = {"content": "", "reasoning": "thinking..."}
+    monkeypatch.setattr("evalbot.providers.requests.post", lambda *a, **k: _ok(message, "length"))
+    p = OpenAICompatible("groq", ["m1"], "http://x", "k")
+    with pytest.raises(ProviderError, match="empty reply.*length.*reasoning 11 chars"):
+        p.chat("sys", "q")
