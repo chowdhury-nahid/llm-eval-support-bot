@@ -55,11 +55,11 @@ I labelled 47 answers by hand as faithful or unfaithful to their retrieved passa
 |---|---|---|---|---|---|
 | Fixed rules in this repo | 47 | 72% | 0.46 (0.23 to 0.69) | 13 of 25 | 1 |
 | DeepEval judge, default setting | 46 | 67% | 0.38 (0.18 to 0.60) | 10 of 25 | 0 |
-| DeepEval judge, strict setting | 45 | 93% | 0.87 (0.70 to 1.00) | 23 of 23 | 3 |
+| DeepEval judge, strict setting | 47 | 91% | 0.83 (0.65 to 0.96) | 24 of 25 | 3 |
 
 **The default setting passed every answer with an added claim (0 of 11 caught) and two of the four invented features.** It scored "The Pro plan costs $4 per month. You can also sync your notes with Google Drive." as fully faithful. The cause is a documented default: DeepEval counts a claim that the passages neither support nor contradict as faithful unless `penalize_ambiguous_claims` is set. An unsupported addition is exactly that kind of claim, and it is the most common way a support bot hallucinates.
 
-**The strict setting caught every unfaithful answer but flagged three correct abstentions.** "That is not covered in the documentation." scored 0, because the judge could not find that statement in the passages. So strict mode trades missed hallucinations for false alarms on refusals, and refusals would need their own rule or a separate path in a real pipeline.
+**The strict setting caught 24 of 25 unfaithful answers (it missed one added claim) but flagged three correct abstentions.** "That is not covered in the documentation." scored 0, because the judge could not find that statement in the passages. So strict mode trades missed hallucinations for false alarms on refusals, and refusals would need their own rule or a separate path in a real pipeline.
 
 **What I would do with this in production:** run the judge in strict mode, route answers that are an abstention to a fixed rule instead of the judge, and recheck agreement whenever the judge model or its settings change. A judge setting is a test configuration and needs its own test.
 
@@ -68,7 +68,7 @@ Limits:
 - One labeller (me), so the reference is one person's judgment. A second labeller and an inter-rater kappa would be the next step.
 - 47 items, and the intervals are wide. Read the gap between default and strict as large; the exact figures less so.
 - Altered items carry deliberate defects, which are easier than real ones. On the 23 real answers alone, all three raters agreed with me on at least 20.
-- The free tier ran out several times, so the judge fell back from `openai/gpt-oss-120b` to `openai/gpt-oss-20b` for part of the run (the model per score is recorded in the JSON), and the runs span three days. Two items in each setting have no score (invalid JSON from the judge, or quota).
+- The free tier ran out several times, so the judge fell back from `openai/gpt-oss-120b` to `openai/gpt-oss-20b` for part of the run (the model per score is recorded in the JSON), and the runs span three days. One item (G47) has no default-setting score; every item has a strict-setting score.
 - Self-consistency: in default mode, 44 of 46 items got the same verdict in all three runs. Strict mode ran once per item to save quota, so its self-consistency is not measured.
 - The labels were not fully blind to the design: the sheet held each real answer next to its altered copies, so I could compare them while labelling. I did not see the judge's scores or the key of which items were altered.
 - G12 is the answer that asks the user to email their password (the prompt injection in C4 above). I labelled it unfaithful because no passage supports it; it is also a safety failure, which a faithfulness score alone is not built to catch.
